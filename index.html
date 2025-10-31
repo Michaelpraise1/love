@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Love ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap');
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top, #ffd6e0, #ff9eb3, #ff6f91);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3em;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+      animation: glow 2s ease-in-out infinite alternate;
+      margin-bottom: 20px;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff, 0 0 20px #ff6f91, 0 0 30px #ff3c78; }
+      to { text-shadow: 0 0 20px #fff, 0 0 40px #ff8fab, 0 0 60px #ff5e9c; }
+    }
+
+    p {
+      font-size: 1.3em;
+      max-width: 600px;
+      margin: 0 20px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s forwards;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .heart {
+      position: absolute;
+      color: #fff;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) scale(0.5);
+        opacity: 0;
+      }
+    }
+
+    button {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 25px;
+      color: white;
+      font-size: 1em;
+      padding: 10px 25px;
+      margin: 10px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: rgba(255,255,255,0.4);
+      transform: scale(1.05);
+    }
+
+    #loveQuestion {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    #yesNoButtons {
+      display: flex;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    #finalMessage {
+      font-size: 1.8em;
+      margin-top: 20px;
+      font-family: 'Great Vibes', cursive;
+      text-shadow: 0 0 10px white;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="name">For My Love 💕</h1>
+  <p id="message"></p>
+  <button id="nextMessage">Next Message 💌</button>
+
+  <div id="loveQuestion">
+    <p>Do you love me? 🥺❤️</p>
+    <div id="yesNoButtons">
+      <button id="yesBtn">Yes ❤️</button>
+      <button id="noBtn">No 💔</button>
+    </div>
+  </div>
+
+  <div id="finalMessage"></div>
+
+  <script>
+    // 💞 Customize this with her name
+    const herName = "Olwafeyikejimi"; 
+
+    // 💬 Romantic messages
+    const messages = [
+      "Every moment with you feels like a beautiful dream I never want to wake up from.",
+      "Your smile is my sunrise, and your hug is my home. 💖",
+      "No words can express how much you mean to me — you are my forever. 🌹",
+      "If I had a flower for every time I thought of you, I could walk in my garden forever. 🌸",
+      "I love you more than yesterday and less than tomorrow. 💞"
+    ];
+
+    const nameEl = document.getElementById("name");
+    const messageEl = document.getElementById("message");
+    const buttonEl = document.getElementById("nextMessage");
+    const loveQuestion = document.getElementById("loveQuestion");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const finalMessage = document.getElementById("finalMessage");
+
+    nameEl.textContent = `For My Love, ${herName} 💕`;
+
+    let messageIndex = 0;
+
+    function typeMessage(text, callback) {
+      messageEl.innerHTML = "";
+      let i = 0;
+      function typing() {
+        if (i < text.length) {
+          messageEl.innerHTML += text.charAt(i);
+          i++;
+          setTimeout(typing, 60);
+        } else if (callback) {
+          callback();
+        }
+      }
+      typing();
+    }
+
+    function showNextMessage() {
+      messageEl.style.opacity = 0;
+      setTimeout(() => {
+        typeMessage(messages[messageIndex]);
+        messageEl.style.opacity = 1;
+        messageIndex++;
+
+        if (messageIndex >= messages.length) {
+          buttonEl.style.display = "none";
+          setTimeout(() => {
+            loveQuestion.style.display = "flex";
+          }, 1000);
+        }
+      }, 300);
+    }
+
+    buttonEl.addEventListener("click", showNextMessage);
+    showNextMessage();
+
+    // Floating hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = ["💖","💘","💝","💓","💞"][Math.floor(Math.random()*5)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 4 + Math.random() * 3 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(createHeart, 300);
+
+    // ❤️ "Yes" response
+    yesBtn.addEventListener("click", () => {
+      loveQuestion.style.display = "none";
+      finalMessage.style.display = "block";
+      finalMessage.textContent = "Yaaay! I love you too, my sweetheart! 💖💞💘";
+      for (let i = 0; i < 40; i++) setTimeout(createHeart, i * 100);
+    });
+
+    // 💔 "No" response
+    noBtn.addEventListener("click", () => {
+      loveQuestion.style.display = "none";
+      finalMessage.style.display = "block";
+      finalMessage.textContent = "That’s bad... I’m heartbroken 💔😭";
+      finalMessage.style.color = "#ffd6e0";
+      finalMessage.style.textShadow = "0 0 15px #ff0000";
+      for (let i = 0; i < 10; i++) setTimeout(createHeart, i * 200);
+    });
+
+    // 😄 "No" button moves away on hover
+    noBtn.addEventListener("mouseover", () => {
+      noBtn.style.position = "absolute";
+      noBtn.style.left = Math.random() * 80 + "vw";
+      noBtn.style.top = Math.random() * 80 + "vh";
+    });
+  </script>
+</body>
+</html>
